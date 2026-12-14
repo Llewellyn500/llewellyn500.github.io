@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Fold invite</title>
+<style>
+  :root { color-scheme: dark; font: 100%/1.55 system-ui, sans-serif; background: #101a18; color: #eff9f2; }
+  main { max-width: 34rem; margin: 12vh auto; padding: 1.5rem; }
+  h1 { line-height: 1.15; }
+  a { display: inline-block; padding: .75em 1.15em; border-radius: .45rem; background: #aaefca; color: #101a18; font-weight: 700; }
+  a[hidden] { display: none; }
+</style>
+<main>
+  <h1>Fold invite</h1>
+  <p id="detail">Open the full link your friend shared.</p>
+  <a id="open" hidden>Open in Fold</a>
+</main>
+<script>
+  const invite = location.hash.slice(1);
+  if (invite.length <= 4096 && /^[0-9a-f]{64}\.[A-Za-z0-9_-]+$/.test(invite)) {
+    const button = document.getElementById("open");
+    button.href = "intent://invite/" + invite + "#Intent;scheme=fold;package=io.github.llewellyn500.fold;end";
+    button.hidden = false;
+    document.getElementById("detail").textContent =
+      "Open Fold to confirm the contact. If this page is inside WhatsApp, you can also open it in your browser.";
+  }
+</script>
+</html>

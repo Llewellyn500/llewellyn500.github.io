@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.llewellyn500.fold",
+      "sha256_cert_fingerprints": [
+        "2F:B5:C5:F8:D0:AC:1E:C4:7F:91:F2:33:13:A0:9C:3D:40:44:87:A1:06:1A:0F:97:6E:45:64:A1:65:96:73:31",
+        "8D:81:06:36:37:E1:42:02:A6:E4:38:AB:BA:B5:EA:80:B7:03:48:41:DA:E9:7D:FC:B9:3E:55:15:27:D7:E3:42"
+      ]
+    }
+  }
+]
