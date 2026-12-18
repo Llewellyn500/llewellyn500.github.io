@@ -7,22 +7,32 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Fold invite</title>
 <style>
-  :root { color-scheme: dark; font: 100%/1.55 system-ui, sans-serif; background: #101a18; color: #eff9f2; }
-  main { max-width: 34rem; margin: 12vh auto; padding: 1.5rem; }
-  h1 { line-height: 1.15; }
-  a { display: inline-block; padding: .75em 1.15em; border-radius: .45rem; background: #aaefca; color: #101a18; font-weight: 700; }
-  a[hidden] { display: none; }
+  :root {color-scheme:dark;font:100%/1.55 ui-rounded,"Nunito",system-ui,sans-serif;background:#0f1419;color:#dfe2ea}
+  main {max-width:32rem;margin:12vh auto;padding:1.5rem}
+  header {display:flex;align-items:center;gap:.6rem;font-size:1.45rem;font-weight:800}
+  svg {width:32px;height:32px}
+  h1 {line-height:1.02;letter-spacing:-.05em;font-size:clamp(2.8rem,9vw,5rem);margin:3rem 0 1rem}
+  span {color:#9ecaff}
+  p {color:#bfc7d4;font-size:1.08rem;max-width:36ch}
+  a {display:inline-block;margin-top:1rem;padding:.8rem 1.7rem;border-radius:99px;background:#2196f3;color:#002c4f;font-weight:800;text-decoration:none;box-shadow:0 3px #0061a4}
+  a[hidden] {display:none}
+  small {display:block;margin-top:2.8rem;border-top:1px solid #404752;padding-top:1rem;color:#bfc7d4}
 </style>
 <main>
-  <h1>Fold invite</h1>
-  <p id="detail">Open the full link your friend shared.</p>
-  <a id="open" hidden>Open in Fold</a>
+  <header><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" role="img" aria-label="Fold"><path fill="#2196F3" d="M 510.96357 318.73555 C 499.72902 322.82119 487.20883 321.16941 477.41816 314.31222 C 467.62749 307.45502 461.79677 296.25255 461.79677 284.29825 L 461.79677 250.66694 C 461.79677 226.76312 472.52712 204.43781 491.49018 186.51831 C 516.8176 162.58264 557.499 146.48535 603.57317 146.48535 L 848.43927 146.48535 C 854.09458 146.48535 859.66892 146.72587 865.14266 147.19258 L 865.17578 147.19576 L 872.25534 149.08169 L 878.11551 153.12751 L 882.29872 158.88724 L 884.35598 165.91965 L 883.88613 173.2324 L 881.06339 179.76943 L 876.23 184.99715 L 869.73315 188.38672 L 869.7123 188.39309 C 868.17641 188.87731 866.63071 189.40295 865.07642 189.96841 L 510.96357 318.73555 Z"/><path fill="#2196F3" d="M 585.99149 761.26442 C 597.22604 757.17878 609.74623 758.83056 619.5369 765.68775 C 629.32756 772.54495 635.15829 783.74742 635.15829 795.70172 L 635.15829 829.33304 C 635.15829 853.23685 624.42794 875.56216 605.46488 893.48166 C 580.13746 917.41733 539.45606 933.51462 493.38189 933.51462 L 248.51579 933.51462 C 242.86048 933.51462 237.28614 933.2741 231.8124 932.80739 L 231.77928 932.80421 L 224.69972 930.91828 L 218.83955 926.87246 L 214.65634 921.11273 L 212.59908 914.08032 L 213.06893 906.76757 L 215.89167 900.23054 L 220.72506 895.00283 L 227.22191 891.61325 L 227.24276 891.60688 C 228.77865 891.12266 230.32435 890.59702 231.87864 890.03156 L 585.99149 761.26442 Z"/><path fill="#2196F3" d="M 858.39358 220.79118 C 908.33452 202.53748 948.88121 233.6804 948.88121 290.29336 L 948.88121 495.4462 C 948.88121 552.05916 908.33452 612.84217 858.39358 631.09588 L 221.60722 863.84497 C 171.66537 882.099 131.11868 850.95608 131.11868 794.34313 L 131.11868 589.19028 C 131.11868 532.57732 171.66537 471.79431 221.60722 453.54028 L 858.39358 220.79118 Z"/></svg>
+ Fold</header>
+  <h1>One invite.<br><span>One chat.</span></h1>
+  <p id="detail">Open the full link your friend shared, including everything after the #.</p>
+  <a id="open" hidden>Open in Fold &rarr;</a>
+  <small>Invites expire after 15 minutes or one use. Keep both devices online while you connect.</small>
 </main>
 <script>
   const invite = location.hash.slice(1);
   if (invite.length <= 4096 && /^[0-9a-f]{64}\.[A-Za-z0-9_-]+$/.test(invite)) {
     const button = document.getElementById("open");
-    button.href = "intent://invite/" + invite + "#Intent;scheme=fold;package=io.github.llewellyn500.fold;end";
+    button.href = /Android/i.test(navigator.userAgent)
+      ? "intent://invite/" + invite + "#Intent;scheme=fold;package=io.github.llewellyn500.fold;end"
+      : "fold://invite/" + invite;
     button.hidden = false;
     document.getElementById("detail").textContent =
       "Open Fold to confirm the contact. If this page is inside WhatsApp, you can also open it in your browser.";
